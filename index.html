@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Swarnim Shrusti — Festival Finance Dashboard</title>
+  <meta name="description" content="Swarnim Shrusti society finance dashboard" />
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.jpg" alt="Swarnim Shrusti Logo" class="logo">
+      <div class="titlewrap">
+        <h1>Swarnim Shrusti Society</h1>
+        <div class="tagline">Celebrating Togetherness</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="downloadSummary" class="btn" disabled>Download Summary (.xlsx)</button>
+      <button id="downloadMembers" class="btn ghost" disabled>Download Member Summary</button>
+    </div>
+  </header>
+
+  <nav class="navtabs">
+    <button class="tablink active" data-tab="overview">Overview</button>
+    <button class="tablink" data-tab="members">Member Summary</button>
+    <button class="tablink" data-tab="calculator">Contribution Calculator</button>
+    <button class="tablink" data-tab="about">About</button>
+  </nav>
+
+  <main class="container">
+    <section id="uploadCard" class="card">
+      <label class="filepicker">Upload Excel (.xlsx)
+        <input id="fileInput" type="file" accept=".xlsx,.xls" />
+      </label>
+      <div class="sheet-row">
+        <label>IN sheet:
+          <select id="inSheetSelect"></select>
+        </label>
+        <label>OUT sheet:
+          <select id="outSheetSelect"></select>
+        </label>
+        <label>Members sheet:
+          <select id="membersSheetSelect"></select>
+        </label>
+      </div>
+      <div class="col-row">
+        <label>Amount column:
+          <select id="amountColumnSelect"></select>
+        </label>
+        <label>Description column:
+          <select id="descColumnSelect"></select>
+        </label>
+      </div>
+      <div style="margin-top:10px;color:#6b7b6a;font-size:13px">Classification keywords: Donation (<input id="donationKeywords" value="donation,donate" />) | Contribution (<input id="contribKeywords" value="contribution,contrib" />)</div>
+      <div style="margin-top:10px"><button id="applyCols" class="btn">Parse & Show</button></div>
+    </section>
+
+    <section id="overview" class="card tabcontent">
+      <h2>Overview</h2>
+      <div id="totals" class="totals"></div>
+      <div class="charts">
+        <div class="chartcard"><canvas id="pieChart"></canvas></div>
+        <div class="chartcard"><canvas id="barChart"></canvas></div>
+      </div>
+    </section>
+
+    <section id="members" class="card tabcontent" style="display:none">
+      <h2>Member-wise Summary (Active only)</h2>
+      <div style="overflow:auto;max-height:420px">
+        <table id="memberTable" class="datatable"><thead></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section id="calculator" class="card tabcontent" style="display:none">
+      <h2>Contribution Calculator</h2>
+      <div class="calc-grid">
+        <div><label>Active Members: <input id="activeMembers" readonly /></label></div>
+        <div><label>Total Expenses: <input id="calcExpenses" readonly /></label></div>
+        <div><label>Total Donations: <input id="calcDonations" readonly /></label></div>
+        <div><label>Previous Balance: <input id="prevBalance" value="0" /></label></div>
+        <div><button id="calcBtn" class="btn">Calculate</button></div>
+      </div>
+      <div id="calcResult" style="margin-top:12px"></div>
+      <div style="max-width:480px;margin-top:14px"><canvas id="calcPie"></canvas></div>
+    </section>
+
+    <section id="about" class="card tabcontent" style="display:none">
+      <h2>About</h2>
+      <p>This dashboard analyses festival finances for Swarnim Shrusti Society. All processing is client-side — your files never leave your browser.</p>
+    </section>
+  </main>
+
+  <footer class="footnote">Built for Swarnim Shrusti • Theme: Forest Green + Beige</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
